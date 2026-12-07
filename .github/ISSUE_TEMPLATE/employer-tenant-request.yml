@@ -1,0 +1,127 @@
+name: Employer Tenant Request
+description: Request adding, updating, or removing an employer tenant.
+title: "[Employer Tenant Request]: "
+labels:
+  - employer-tenant-request
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Submission guidance by request type
+        - **Add a new employer tenant:** Provide all tenant setup details, including region, Genesys details, phone/text numbers, effective date, and features.
+        - **Update an existing employer tenant:** Provide tenant key, effective date, and all requested changes (including feature flags and other config updates).
+        - **Remove an employer tenant:** Provide tenant key, effective date, and removal/offboarding impact details. Optional setup/config fields can be left blank.
+        
+        ### Timing guidance
+        - **New tenant onboarding:** May take up to **2 weeks** from the time all required information is provided.
+        - **Update requests:** Timeline depends on scope and coordination needs.
+        - **Removal requests:** Timeline depends on offboarding, retention, and dependency checks.
+
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: Request type
+      description: Select the operation to perform.
+      options:
+        - Add a new employer tenant
+        - Update an existing employer tenant
+        - Remove an employer tenant
+    validations:
+      required: true
+
+  - type: input
+    id: tenant_key
+    attributes:
+      label: Employer tenant key (domain key)
+      description: Employer tenant key used in the domain.
+      placeholder: contoso-health
+    validations:
+      required: true
+
+  - type: dropdown
+    id: region
+    attributes:
+      label: Region
+      description: Optional. Select the employer tenant region.
+      options:
+        - Midwest
+        - Southeast
+
+  - type: textarea
+    id: request_summary
+    attributes:
+      label: Request summary
+      description: Describe exactly what needs to be added, changed, or removed which can be used as guide for processing this request.
+      placeholder: |
+        Example:
+        - Add new employer tenant for Contoso Health
+        - Enable WelcomeKit feature
+    validations:
+      required: true
+
+  - type: input
+    id: genesys_deployment_id
+    attributes:
+      label: Genesys deployment ID
+      description: Optional. Genesys deployment identifier for this employer tenant
+      placeholder: 00000000-0000-0000-0000-000000000000
+
+  - type: input
+    id: genesys_business_unit
+    attributes:
+      label: Genesys business unit
+      description: Optional. Genesys business unit associated with this employer tenant
+      placeholder: Commercial
+
+  - type: input
+    id: phone_number
+    attributes:
+      label: Phone number
+      description: Optional. Phone number for this employer tenant
+      placeholder: 800-555-1212
+
+  - type: input
+    id: text_number
+    attributes:
+      label: Text number
+      description: Optional. Text number for this employer tenant
+      placeholder: 800-555-1313
+
+  - type: input
+    id: effective_date
+    attributes:
+      label: Effective date
+      description: Date the change should take effect.
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+
+  - type: textarea
+    id: feature_toggles
+    attributes:
+      label: Feature toggles and configuration changes
+      description: Optional. Feature toggles to enable/disable (TytoCare, HomeLab, WelcomeKit) for new or existing tenants.
+      placeholder: |
+        Example:
+        - feature.TytoCare = true
+        - feature.HomeLab = false
+        - feature.WelcomeKit = true
+
+  - type: input
+    id: requester
+    attributes:
+      label: Requester
+      description: Name and team of the person requesting this change.
+      placeholder: Jane Doe - Operations
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I have provided all required details for this request.
+          required: true
+        - label: I understand incomplete requests may be returned for clarification.
+          required: true
