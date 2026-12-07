@@ -42,20 +42,10 @@ body:
     id: region
     attributes:
       label: Region
-      description: Optional. Select the employer tenant region.
+      description: Select the employer tenant region.
       options:
         - Midwest
         - Southeast
-
-  - type: textarea
-    id: request_summary
-    attributes:
-      label: Request summary
-      description: Describe exactly what needs to be added, changed, or removed which can be used as guide for processing this request.
-      placeholder: |
-        Example:
-        - Add new employer tenant for Contoso Health
-        - Enable WelcomeKit feature
     validations:
       required: true
 
@@ -86,6 +76,19 @@ body:
       label: Text number
       description: Optional. Text number for this employer tenant
       placeholder: 800-555-1313
+
+  - type: textarea
+    id: other_info
+    attributes:
+      label: Other info
+      description: Add any other information that will help process this request.
+      placeholder: |
+        Example:
+        - Implementation notes or caveats
+        - Contact details for follow-up
+        - Any non-standard setup details
+    validations:
+      required: true
 
   - type: input
     id: effective_date
