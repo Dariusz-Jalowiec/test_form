@@ -78,6 +78,17 @@ body:
       placeholder: 800-555-1313
 
   - type: textarea
+    id: feature_toggles
+    attributes:
+      label: Feature toggles and configuration changes
+      description: Optional. Feature toggles to enable/disable (TytoCare, HomeLab, WelcomeKit) for new or existing tenants.
+      placeholder: |
+        Example:
+        - feature.TytoCare = true
+        - feature.HomeLab = false
+        - feature.WelcomeKit = true
+
+  - type: textarea
     id: other_info
     attributes:
       label: Other info
@@ -98,17 +109,6 @@ body:
       placeholder: YYYY-MM-DD
     validations:
       required: true
-
-  - type: textarea
-    id: feature_toggles
-    attributes:
-      label: Feature toggles and configuration changes
-      description: Optional. Feature toggles to enable/disable (TytoCare, HomeLab, WelcomeKit) for new or existing tenants.
-      placeholder: |
-        Example:
-        - feature.TytoCare = true
-        - feature.HomeLab = false
-        - feature.WelcomeKit = true
 
   - type: input
     id: requester
