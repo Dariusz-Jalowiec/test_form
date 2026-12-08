@@ -12,8 +12,8 @@ body:
 
         ### Submission guidance by request type
         - **Add a new employer tenant:** Provide all tenant setup details, including region, Genesys details, phone/text numbers, effective date, and features.
-        - **Update an existing employer tenant:** Provide tenant key, effective date, and all requested changes (including feature flags and other config updates).
-        - **Remove an employer tenant:** Provide tenant key, effective date, and removal/offboarding impact details. Optional setup/config fields can be left blank.
+        - **Update an existing employer tenant:** Provide employer subdomain, effective date, and all requested changes (including feature flags and other config updates).
+        - **Remove an employer tenant:** Provide employer subdomain, effective date, and removal/offboarding impact details. Optional setup/config fields can be left blank.
         
         ### Timing guidance
         - **New tenant onboarding:** May take up to **2 weeks** from the time all required information is provided.
@@ -35,8 +35,8 @@ body:
   - type: input
     id: tenant_key
     attributes:
-      label: Employer tenant key (domain key)
-      description: Employer tenant key used in the domain.
+      label: Employer subdomain
+      description: Employer subdomain used in the URL/domain.
       placeholder: contoso-health
     validations:
       required: true
@@ -80,16 +80,44 @@ body:
       description: Optional. Text number for this employer tenant
       placeholder: 800-555-1313
 
-  - type: textarea
-    id: feature_toggles
+  - type: markdown
     attributes:
-      label: Feature toggles and configuration changes
-      description: Optional. Feature toggles to enable/disable (TytoCare, HomeLab, WelcomeKit) for new or existing tenants.
-      placeholder: |
-        Example:
-        - feature.TytoCare = true
-        - feature.HomeLab = false
-        - feature.WelcomeKit = true
+      value: |
+        ### Feature flags
+        Select one value for each feature. For remove requests, choose **No change / N/A**.
+
+  - type: dropdown
+    id: feature_tytocare
+    attributes:
+      label: Feature - TytoCare
+      options:
+        - Enable
+        - Disable
+        - No change / N/A
+    validations:
+      required: true
+
+  - type: dropdown
+    id: feature_homelab
+    attributes:
+      label: Feature - HomeLab
+      options:
+        - Enable
+        - Disable
+        - No change / N/A
+    validations:
+      required: true
+
+  - type: dropdown
+    id: feature_welcomekit
+    attributes:
+      label: Feature - WelcomeKit
+      options:
+        - Enable
+        - Disable
+        - No change / N/A
+    validations:
+      required: true
 
   - type: textarea
     id: other_info
