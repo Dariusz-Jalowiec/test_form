@@ -90,6 +90,7 @@ body:
     id: feature_tytocare
     attributes:
       label: Feature - TytoCare
+      default: 2
       options:
         - Enable
         - Disable
@@ -101,6 +102,7 @@ body:
     id: feature_homelab
     attributes:
       label: Feature - HomeLab
+      default: 2
       options:
         - Enable
         - Disable
@@ -112,6 +114,7 @@ body:
     id: feature_welcomekit
     attributes:
       label: Feature - WelcomeKit
+      default: 2
       options:
         - Enable
         - Disable
